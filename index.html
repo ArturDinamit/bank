@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATM BANK</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top,#16435b,transparent 50%),
+    linear-gradient(135deg,#06111e,#0b2031);
+    color: white;
+}
+
+.atm {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(160deg,#142c40,#091a29);
+    border: 1px solid #28516b;
+    border-radius: 25px;
+    padding: 22px;
+    box-shadow: 0 25px 70px #0009;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #294459;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #49d9f5;
+}
+
+.status {
+    font-size: 11px;
+    color: #50e5a0;
+}
+
+.screen {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 17px;
+    background: linear-gradient(145deg,#102b40,#071725);
+    border: 1px solid #234a61;
+    text-align: center;
+}
+
+.screen h2 {
+    margin: 10px 0;
+    font-size: 23px;
+}
+
+.subtitle {
+    color: #91adbf;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.menu button {
+    min-height: 105px;
+    border-radius: 15px;
+    border: 1px solid #31566b;
+    background: linear-gradient(145deg,#193c53,#10283a);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu button:hover {
+    transform: translateY(-3px);
+    border-color: #49d9f5;
+    background: #204e67;
+}
+
+.ico {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.green { color: #4ee5a0; }
+.red { color: #ff7777; }
+.blue { color: #54c9ff; }
+.orange { color: #ffbd61; }
+
+.entry {
+    width: 100%;
+    background: #061521;
+    color: #52e5ff;
+    border: 1px solid #32627b;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    font-size: 27px;
+    letter-spacing: 5px;
+    outline: none;
+    margin-top: 20px;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.key {
+    height: 62px;
+    border: 1px solid #31546b;
+    border-radius: 12px;
+    background: linear-gradient(145deg,#25465c,#142e42);
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #071522;
+    transition: .12s;
+}
+
+.key:active {
+    transform: translateY(3px);
+    box-shadow: none;
+    background: #14799b;
+}
+
+.key.special {
+    color: #50dafa;
+    background: #123b50;
+}
+
+.confirm {
+    width: 100%;
+    margin-top: 17px;
+    padding: 17px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(100deg,#087d9e,#16b5c5);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1px solid #365269;
+    border-radius: 12px;
+    background: transparent;
+    color: #a9c1d0;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 17px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #102c3b;
+    border: 1px solid #2a6473;
+    line-height: 1.7;
+}
+
+.big {
+    font-size: 29px;
+    font-weight: bold;
+    color: #50e5a0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #678296;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="atm">
+
+    <div class="header">
+        <div class="brand">ATM BANK</div>
+        <div class="status">● SYSTEM ONLINE</div>
+    </div>
+
+    <!-- MENU -->
+    <div id="home">
+
+        <div class="screen">
+            <div style="font-size:35px">💳</div>
+            <h2>Witamy!</h2>
+            <div class="subtitle">
+                Wybierz operację, którą chcesz wykonać.
+            </div>
+        </div>
+
+        <div class="menu">
+
+            <button onclick="start('withdraw')">
+                <span class="ico red">↓</span>
+                WYPŁATA
+            </button>
+
+            <button onclick="start('deposit')">
+                <span class="ico green">↑</span>
+                WPŁATA
+            </button>
+
+            <button onclick="start('balance')">
+                <span class="ico blue">▣</span>
+                SALDO KONTA
+            </button>
+
+            <button onclick="start('terminal')">
+                <span class="ico orange">▤</span>
+                TERMINAL
+            </button>
+
+        </div>
+    </div>
+
+    <!-- OPERACJE -->
+    <div id="operation" class="hidden">
+
+        <div class="screen">
+            <div style="font-size:30px" id="symbol">🔐</div>
+            <h2 id="title"></h2>
+            <div class="subtitle" id="description"></div>
+        </div>
+
+        <input
+            id="entry"
+            class="entry"
+            type="password"
+            placeholder="Wpisz PIN"
+            readonly
+        >
+
+        <div class="keyboard">
+
+            <button class="key" onclick="press('1')">1</button>
+            <button class="key" onclick="press('2')">2</button>
+            <button class="key" onclick="press('3')">3</button>
+
+            <button class="key" onclick="press('4')">4</button>
+            <button class="key" onclick="press('5')">5</button>
+            <button class="key" onclick="press('6')">6</button>
+
+            <button class="key" onclick="press('7')">7</button>
+            <button class="key" onclick="press('8')">8</button>
+            <button class="key" onclick="press('9')">9</button>
+
+            <button class="key special" onclick="backspace()">⌫</button>
+            <button class="key" onclick="press('0')">0</button>
+            <button class="key special" onclick="clearInput()">C</button>
+
+        </div>
+
+        <button class="confirm" onclick="confirmOperation()">
+            ZATWIERDŹ →
+        </button>
+
+        <div id="result" class="result hidden"></div>
+
+        <button class="back" onclick="goHome()">
+            ← POWRÓT DO MENU
+        </button>
+
+    </div>
+
+    <div class="footer">
+        ATM BANK • SYSTEM BANKOWY • 2026
+    </div>
+
+</div>
+
+<script>
+
+// USTAWIENIA
+const TERMINAL_PIN = "1937";
+
+let balance = 1000;
+let operation = "";
+let step = 1;
+
+const entry = document.getElementById("entry");
+const result = document.getElementById("result");
+
+// START OPERACJI
+function start(type) {
+
+    operation = type;
+    step = 1;
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("operation").classList.remove("hidden");
+
+    result.classList.add("hidden");
+
+    entry.classList.remove("hidden");
+    entry.type = "password";
+    entry.value = "";
+
+    document.getElementById("title").innerText =
+        type === "withdraw" ? "WYPŁATA" :
+        type === "deposit" ? "WPŁATA" :
+        type === "balance" ? "SALDO KONTA" :
+        "TERMINAL PŁATNICZY";
+
+    document.getElementById("symbol").innerText =
+        type === "withdraw" ? "💸" :
+        type === "deposit" ? "💰" :
+        type === "balance" ? "🏦" : "💳";
+
+    document.getElementById("description").innerText =
+        type === "terminal"
+        ? "Wprowadź tajny PIN terminala."
+        : "Wprowadź dowolny kod PIN.";
+
+    updateDisplay();
+}
+
+// KLAWIATURA
+function press(number) {
+
+    if (step === 3) return;
+
+    if (entry.value.length >= 10) return;
+
+    entry.value += number;
+}
+
+function backspace() {
+    if (step !== 3) {
+        entry.value = entry.value.slice(0,-1);
+    }
+}
+
+function clearInput() {
+    if (step !== 3) entry.value = "";
+}
+
+// EKRAN
+function updateDisplay() {
+    entry.type = step === 1 ? "password" : "text";
+    entry.placeholder = step === 1 ? "Wpisz PIN" : "Kwota PLN";
+}
+
+function show(message) {
+    result.innerHTML = message;
+    result.classList.remove("hidden");
+}
+
+// ZATWIERDZANIE
+function confirmOperation() {
+
+    const value = entry.value.trim();
+
+    if (step === 3) return;
+
+    // SPRAWDZANIE PIN
+    if (step === 1) {
+
+        if (value.length === 0) {
+            show("❌ Wpisz PIN!");
+            return;
+        }
+
+        // Terminal wymaga PIN 1937.
+        // Pozostałe operacje akceptują dowolny PIN.
+        if (operation === "terminal" && value !== TERMINAL_PIN) {
+            show("❌ Nieprawidłowy PIN terminala!");
+            entry.value = "";
+            return;
+        }
+
+        // SALDO
+        if (operation === "balance") {
+
+            step = 3;
+            entry.classList.add("hidden");
+
+            show(
+                "✅ WERYFIKACJA POPRAWNA<br><br>" +
+                "TWOJE SALDO:<br>" +
+                "<span class='big'>" +
+                balance.toFixed(2) + " PLN</span>"
+            );
+
+            document.getElementById("title").innerText =
+                "SALDO KONTA";
+
+            document.getElementById("description").innerText =
+                "Sprawdzenie salda zakończone.";
+
+            return;
+        }
+
+        // PRZEJŚCIE DO KWOTY
+        step = 2;
+        entry.value = "";
+        entry.type = "text";
+
+        document.getElementById("title").innerText =
+            "WPROWADŹ KWOTĘ";
+
+        document.getElementById("description").innerText =
+            "Wpisz kwotę operacji w PLN.";
+
+        result.classList.add("hidden");
+
+        updateDisplay();
+        return;
+    }
+
+    // KWOTA
+    if (step === 2) {
+
+        if (!/^\d+(\.\d{1,2})?$/.test(value)) {
+            show("❌ Wpisz poprawną kwotę.");
+            return;
+        }
+
+        const amount = Math.round(Number(value) * 100) / 100;
+
+        if (!Number.isFinite(amount) || amount <= 0 ||
+            !Number.isSafeInteger(Math.round(amount * 100))) {
+            show("❌ Nieprawidłowa kwota.");
+            return;
+        }
+
+        // WYPŁATA
+        if (operation === "withdraw") {
+
+            if (amount > balance) {
+                show("❌ Brak wystarczających środków!");
+                return;
+            }
+
+            balance = Math.round((balance - amount) * 100) / 100;
+
+            show(
+                "✅ WYPŁATA ZAKOŃCZONA<br><br>" +
+                "Wypłacono: " + amount.toFixed(2) + " PLN<br>" +
+                "Nowe saldo: " + balance.toFixed(2) + " PLN"
+            );
+        }
+
+        // WPŁATA
+        else if (operation === "deposit") {
+
+            balance = Math.round((balance + amount) * 100) / 100;
+
+            show(
+                "✅ WPŁATA ZAKOŃCZONA<br><br>" +
+                "Wpłacono: " + amount.toFixed(2) + " PLN<br>" +
+                "Nowe saldo: " + balance.toFixed(2) + " PLN"
+            );
+        }
+
+        // TERMINAL
+        else if (operation === "terminal") {
+
+            show(
+                "✅ PŁATNOŚĆ ZAAKCEPTOWANA<br><br>" +
+                "Kwota: " + amount.toFixed(2) + " PLN<br>" +
+                "Terminal: ATM POS<br>" +
+                "Status: SYMULACJA<br>" +
+                "Numer: " +
+                Math.floor(100000 + Math.random()*900000)
+            );
+        }
+
+        step = 3;
+        entry.value = "";
+        entry.classList.add("hidden");
+
+        document.getElementById("title").innerText =
+            "OPERACJA ZAKOŃCZONA";
+
+        document.getElementById("description").innerText =
+            "Dziękujemy za skorzystanie z ATM BANK.";
+    }
+}
+
+// POWRÓT
+function goHome() {
+
+    operation = "";
+    step = 1;
+
+    document.getElementById("operation").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+
+    entry.value = "";
+    entry.classList.remove("hidden");
+
+    result.classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
